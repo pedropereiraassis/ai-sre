@@ -1,0 +1,33 @@
+# Python / uv
+__pycache__/
+*.py[cod]
+.venv/
+build/
+dist/
+*.egg-info/
+
+# Tool caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local environment and secrets.
+# Committed examples (e.g. .env.example) stay versioned.
+.env
+.env.*
+!.env.example
+
+# Personal, uncommitted agent configuration
+CLAUDE.local.md
+.claude/settings.local.json
+.codex-log/
+
+# Editors / OS
+.idea/
+.DS_Store
+
+# Intentionally NOT ignored: *.log, *.jsonl, *.json, *.yaml, *.toml.
+# Synthetic telemetry fixtures and example configs must be versioned.
+# Never commit real telemetry; keep it outside the repository.

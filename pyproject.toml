@@ -1,0 +1,54 @@
+[project]
+name = "ai-sre"
+version = "0.1.0"
+description = "Self-hosted, read-only AI SRE agent for evidence-based incident investigation"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = []
+
+[project.scripts]
+ai-sre = "ai_sre.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "mypy>=2.4.1",
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
+
+[tool.uv]
+# Refuse to run with a uv older than the one the lockfile and docs assume.
+# CI pins the exact version; see .github/workflows/ci.yml and docs/adr/0001.
+required-version = ">=0.13.13,<0.14"
+
+[tool.ruff]
+# target-version is inferred from project.requires-python.
+line-length = 88
+
+[tool.ruff.lint]
+# Explicit rule set (no "ALL"): upgrades never silently enable new rules.
+select = [
+    "E",   # pycodestyle
+    "F",   # Pyflakes
+    "I",   # isort
+    "UP",  # pyupgrade
+    "B",   # flake8-bugbear
+    "SIM", # flake8-simplify
+]
+
+[tool.pytest]
+# Native TOML configuration (pytest >= 9.0).
+minversion = "9.0"
+strict = true
+testpaths = ["tests"]
+addopts = ["-ra"]
+
+[tool.mypy]
+strict = true
+# Not included in strict; flags code that can never execute.
+warn_unreachable = true
+files = ["src", "tests"]

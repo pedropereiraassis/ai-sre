@@ -1,0 +1,4 @@
+# Project-scoped Codex config (loaded only when this project is trusted).
+# Personal project: keep work integrations out. See docs/adr/0002.
+[mcp_servers.atlassian]
+enabled = false
