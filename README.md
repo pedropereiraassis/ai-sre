@@ -3,7 +3,8 @@
 A self-hosted, read-only AI SRE agent for evidence-based incident
 investigation, built as a personal AI engineering learning project.
 
-> **Status: M0 (foundations).** No investigation capability exists yet.
+> **Status: M0 (foundations) complete; M1 (first investigation agent) is
+> next, in planning.** No investigation capability exists yet.
 > See [docs/PROGRESS.md](docs/PROGRESS.md).
 
 ## Requirements

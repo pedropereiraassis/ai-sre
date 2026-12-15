@@ -6,7 +6,7 @@ commitments, and will be refined from what we learn.
 
 Status legend: **Done**, **In progress**, **Planned**, *Exploratory*.
 
-## M0: Project foundations (In progress)
+## M0: Project foundations (Done, 2026-12-15)
 
 Product: repository, tooling, CI, shared agent instructions, documentation.
 Learning: modern Python project layout, uv, typing, pytest, Python vs Node
@@ -26,6 +26,9 @@ Acceptance criteria:
    and Codex is recorded in `docs/PROGRESS.md`.
 8. `.gitignore` excludes secrets without excluding synthetic fixtures or
    example configs.
+
+All eight were met; evidence and remaining limitations are recorded in
+`docs/PROGRESS.md`.
 
 ## M1: First investigation agent (Planned)
 
