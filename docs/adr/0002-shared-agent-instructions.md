@@ -109,7 +109,7 @@ marked otherwise):
 
 - Verified (terminal session only): after adding `.claude/settings.json`,
   the running Claude Code CLI session dropped all claude.ai connectors and
-  claude.ai-synced plugin servers; user-scope servers (Context7) remained.
+  claude.ai-synced plugin servers; user-scope MCP servers remained.
   Cloud and desktop-app sessions were not tested and, per the documentation,
   are not covered by this project setting.
 - Verified: `.codex/config.toml` disables `atlassian` **only when the project
@@ -123,11 +123,10 @@ marked otherwise):
   real profile, which was not inspected. The owner trusts the project via
   Codex's own prompt.
 - Do not verify this by running `codex mcp list` against a real profile: it
-  prints each server's configuration, which can include credentials (an API
-  key was exposed this way once). Also, a shell wrapper around `codex` may
-  forward only some environment variables (the owner's does), silently
-  dropping a `CODEX_HOME` override so the real profile is read. Use the
-  isolated method above and invoke the real binary directly.
+  prints each server's configuration, which can include credentials. Also,
+  a shell alias or wrapper around `codex` may forward only some environment
+  variables, silently dropping a `CODEX_HOME` override so the real profile
+  is read. Use the isolated method above and invoke the real binary directly.
 - Not solvable at project level: Codex always loads the global
   `~/.codex/AGENTS.md`. The scope rule in `AGENTS.md` covers it, and project
   instructions appear after global ones in Codex's prompt.
